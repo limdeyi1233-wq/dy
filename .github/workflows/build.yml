@@ -36,4 +36,3 @@ jobs:
         with:
           name: bedrock-tweak-native-1.21.130.3-arm64
           path: BedrockTweakNative_1.21.130.3/build-arm64-v8a/*.levipack
-          path: BedrockTweakNative_1.21.130.3/build-arm64-v8a/*.levipack
