@@ -14,11 +14,12 @@ jobs:
       - name: Unzip source
         run: unzip -q -o BedrockTweakNative_1.21.130.3.zip
 
-      - uses: android-actions/setup-android@v3
+      - name: Accept Android licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
 
       - name: Install NDK & CMake & Ninja
         run: |
-          sdkmanager "ndk;28.2.13676358" "cmake;3.22.1"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;28.2.13676358" "cmake;3.22.1"
           sudo apt-get update && sudo apt-get install -y ninja-build
 
       - name: Build & Package
@@ -34,4 +35,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: bedrock-tweak-native-1.21.130.3-arm64
+          path: BedrockTweakNative_1.21.130.3/build-arm64-v8a/*.levipack
           path: BedrockTweakNative_1.21.130.3/build-arm64-v8a/*.levipack
